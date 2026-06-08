@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b0w85eohmn3bf"]
+
+[ext_resource type="Script" uid="uid://bhbgbs272w8j7" path="res://addons/spatial_fx/editor_dock/custom_effect_tree.gd" id="1_12gmm"]
+[ext_resource type="Script" uid="uid://cj43i2r5nwj8r" path="res://addons/spatial_fx/editor_dock/generate_custom_effects.gd" id="2_6vauw"]
+
+[node name="Dock" type="BoxContainer" unique_id=385089496]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical = true
+
+[node name="Tree" type="Tree" parent="." unique_id=1350147608]
+layout_mode = 2
+size_flags_vertical = 3
+hide_root = true
+script = ExtResource("1_12gmm")
+
+[node name="Label" type="Label" parent="Tree" unique_id=1405308581]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "No Custom Presets.
+Create Preset by making an AudioBus with prefix \"FX_\""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Container" type="MarginContainer" parent="." unique_id=664324670]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+script = ExtResource("2_6vauw")

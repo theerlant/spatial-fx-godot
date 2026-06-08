@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dsebdhxvmg5lg"]
+
+[ext_resource type="Script" uid="uid://yjbkfoafp18f" path="res://addons/spatial_fx/objects/manager.gd" id="1_5hfv0"]
+[ext_resource type="Script" uid="uid://b8rwgg63o24u8" path="res://addons/spatial_fx/objects/portal.gd" id="2_0bhed"]
+[ext_resource type="Script" uid="uid://cax5b5ub8fl7y" path="res://addons/spatial_fx/objects/room.gd" id="3_m0rpm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c6xj6"]
+size = Vector3(3, 3, 3)
+
+[node name="Node3D" type="Node3D" unique_id=1267709274]
+
+[node name="AcousticManager" type="Node" parent="." unique_id=1786390814]
+script = ExtResource("1_5hfv0")
+metadata/_custom_type_script = "uid://yjbkfoafp18f"
+
+[node name="AcousticPortal" type="Node3D" parent="." unique_id=133339558 node_paths=PackedStringArray("room_a")]
+script = ExtResource("2_0bhed")
+room_a = NodePath("../AcousticRoom")
+metadata/_custom_type_script = "uid://b8rwgg63o24u8"
+
+[node name="AcousticRoom" type="Area3D" parent="." unique_id=1406555350]
+script = ExtResource("3_m0rpm")
+metadata/_custom_type_script = "uid://cax5b5ub8fl7y"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AcousticRoom" unique_id=11103344]
+shape = SubResource("BoxShape3D_c6xj6")
